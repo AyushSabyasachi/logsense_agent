@@ -1,0 +1,31 @@
+2024-01-15 10:25:30,123 INFO django.request GET /api/v1/health/ 200 8ms
+2024-01-15 10:25:44,456 INFO django.request GET /api/v1/models/ 200 23ms
+2024-01-15 10:26:01,789 INFO django.request POST /api/v1/experiments/ 201 41ms
+2024-01-15 10:26:45,234 ERROR django.request Internal Server Error: /api/v1/models/upload/
+Traceback (most recent call last):
+  File "/app/api/views.py", line 142, in upload_model
+    result = model_service.validate_and_store(request.FILES["file"])
+  File "/app/services/model_service.py", line 89, in validate_and_store
+    raise ValidationError("Unsupported model format: .pkl. Expected .pt or .onnx")
+django.core.exceptions.ValidationError: ['Unsupported model format: .pkl. Expected .pt or .onnx']
+2024-01-15 10:26:46,001 WARNING django.security.DisallowedHost Invalid HTTP_HOST header: '192.168.1.100'. Possible CSRF attack.
+2024-01-15 10:27:10,512 INFO django.request POST /api/v1/experiments/run/ 202 35ms
+2024-01-15 10:28:33,667 ERROR django.db.backends Database connection failed
+django.db.utils.OperationalError: could not connect to server: Connection refused
+        Is the server running on host "db" (172.18.0.3) and accepting
+        TCP/IP connections on port 5432?
+2024-01-15 10:28:35,100 ERROR django.request Internal Server Error: /api/v1/experiments/
+Traceback (most recent call last):
+  File "/app/api/views.py", line 67, in list_experiments
+    qs = Experiment.objects.filter(user=request.user)
+  File "/app/django/db/models/query.py", line 317, in __iter__
+    self._fetch_all()
+django.db.utils.OperationalError: could not connect to server: Connection refused
+2024-01-15 10:29:55,340 WARNING django.request Slow response: GET /api/v1/models/42/results/ took 4821ms
+2024-01-15 10:30:15,123 ERROR django.request Internal Server Error: /api/v1/experiments/42/results/
+Traceback (most recent call last):
+  File "/app/api/views.py", line 267, in get_results
+    experiment = Experiment.objects.get(pk=42)
+logsense.experiments.models.Experiment.DoesNotExist: Experiment matching query does not exist.
+2024-01-15 10:31:05,789 INFO django.request GET /api/v1/health/ 200 7ms
+2024-01-15 10:32:00,000 INFO django.request POST /api/v1/models/upload/ 201 312ms

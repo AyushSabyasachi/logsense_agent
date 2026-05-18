@@ -1,0 +1,16 @@
+1:M 15 Jan 2024 10:25:00.001 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1:M 15 Jan 2024 10:25:00.100 * Ready to accept connections
+1:M 15 Jan 2024 10:25:05.000 * 1 changes in 900 seconds. Saving...
+1:M 15 Jan 2024 10:26:00.000 - Accepted 172.18.0.4:51000 fd=10
+1:M 15 Jan 2024 10:27:45.000 # WARNING: slow log — HSET model:metadata field value took 850ms (limit: 100ms)
+1:M 15 Jan 2024 10:27:50.000 # WARNING: slow log — EXPIRE celery-task-meta-xyz took 320ms
+1:M 15 Jan 2024 10:28:00.000 * Connected clients: 128 / maxclients 150
+1:M 15 Jan 2024 10:28:10.000 # WARNING: Client id=42 addr=172.18.0.5:51234 fd=15 name= age=120 idle=90 flags=N db=0 sub=0 psub=0 multi=-1 qbuf=0 qbuf-free=32768 obl=0 oll=0 omem=0 events=r cmd=brpop numops=1 — Slow client detected
+1:M 15 Jan 2024 10:28:25.000 # WARNING: maxmemory threshold reached (used=450MB limit=512MB). Eviction policy: allkeys-lru
+1:M 15 Jan 2024 10:28:34.000 # Error: Client connection from 172.18.0.5:51234 timed out (timeout=5000ms)
+1:M 15 Jan 2024 10:28:35.000 # Error: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk.
+1:M 15 Jan 2024 10:28:50.000 # Connection from 172.18.0.6:51300 closed (client evicted due to memory limit)
+1:M 15 Jan 2024 10:29:30.000 * Memory usage reduced after eviction: 380MB
+1:M 15 Jan 2024 10:30:00.000 * Background saving terminated with success
+1:M 15 Jan 2024 10:31:00.000 * Connected clients: 18 / maxclients 150
+1:M 15 Jan 2024 10:32:00.000 * DB 0: 1240 keys, 0 expires

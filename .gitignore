@@ -1,0 +1,41 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# ── Virtual environment ───────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+
+# ── ChromaDB vector store ─────────────────────────────────────────────────────
+# Contains your embedded log data — large binary files, no point versioning
+chroma_db/
+
+# ── Log files ─────────────────────────────────────────────────────────────────
+# Real logs pulled from your server should never be committed
+pulled_logs/
+*.log
+# Allow sample logs to be committed (synthetic data only)
+!sample_logs/
+!sample_logs/*.log
+
+# ── OS files ──────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE / editor ─────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Environment variables ─────────────────────────────────────────────────────
+.env
+.env.*

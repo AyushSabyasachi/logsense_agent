@@ -1,0 +1,17 @@
+2024-01-15T10:25:00.000000000Z logsense-api      | Starting gunicorn 21.2.0
+2024-01-15T10:25:01.123000000Z logsense-api      | Listening at: http://0.0.0.0:8000 (pid 1)
+2024-01-15T10:25:01.234000000Z logsense-worker   | celery@worker1 ready.
+2024-01-15T10:25:02.000000000Z logsense-redis     | Ready to accept connections
+2024-01-15T10:25:02.500000000Z logsense-db        | database system is ready to accept connections
+2024-01-15T10:26:44.500000000Z logsense-api      | [gunicorn] worker timeout (pid:28), restarting worker
+2024-01-15T10:26:45.001000000Z logsense-api      | POST /api/v1/models/upload/ HTTP/1.1 500 - (0.41s)
+2024-01-15T10:27:50.000000000Z logsense-redis     | WARNING: slow command: HSET model:metadata took 850ms (threshold: 100ms)
+2024-01-15T10:28:00.000000000Z logsense-redis     | WARNING: 128 clients connected, approaching limit of 150
+2024-01-15T10:28:30.000000000Z logsense-db        | FATAL: connection pool exhausted (max_connections=100, active=100)
+2024-01-15T10:28:32.000000000Z logsense-db        | LOG: autovacuum: found 3 tables with dead rows exceeding threshold
+2024-01-15T10:28:34.000000000Z logsense-redis     | ERROR: Client connection from 172.18.0.5:51234 timed out after 5000ms
+2024-01-15T10:29:00.000000000Z logsense-worker   | health check failed — restarting container
+2024-01-15T10:29:03.000000000Z logsense-worker   | celery@worker1 ready.
+2024-01-15T10:29:30.000000000Z logsense-api      | health check OK
+2024-01-15T10:30:00.000000000Z logsense-db        | LOG: connection pool recovered (active=12)
+2024-01-15T10:32:00.000000000Z logsense-api      | POST /api/v1/models/upload/ HTTP/1.1 201 - (0.31s)
